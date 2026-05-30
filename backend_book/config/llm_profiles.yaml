@@ -144,21 +144,21 @@ presets:
     agents:
       planner:
         provider: gemini
-        model: gemma-3-1b-it # gemini-2.5-flash
+        model: gemini-3.1-flash-lite # gemma-3-1b-it # gemini-2.5-flash
         pricing_profile: gemini_standard
         temperature: 0.4
         max_output_tokens: 900
         continuation_attempts: 1
       structurer:
         provider: gemini
-        model: gemma-3-1b-it # gemini-2.5-flash
+        model: gemini-3.1-flash-lite # gemma-3-1b-it # gemini-2.5-flash
         pricing_profile: gemini_standard
         temperature: 0.1
         max_output_tokens: 800
         continuation_attempts: 1
       writer:
         provider: gemini
-        model: gemma-3-1b-it # gemini-2.5-flash
+        model: gemini-3.1-flash-lite # gemma-3-1b-it # gemini-2.5-flash
         pricing_profile: gemini_standard
         temperature: 0.7
         max_output_tokens: 900
@@ -166,7 +166,7 @@ presets:
         continuation_attempts: 1
       adapter:
         provider: gemini
-        model: gemma-3-1b-it # gemini-2.5-flash
+        model: gemini-3.1-flash-lite # gemma-3-1b-it # gemini-2.5-flash
         pricing_profile: gemini_standard
         temperature: 0.2
         max_output_tokens: 700
@@ -174,7 +174,7 @@ presets:
         continuation_attempts: 1
       reviewer:
         provider: gemini
-        model: gemma-3-1b-it # gemini-2.5-flash
+        model: gemini-3.1-flash-lite # gemma-3-1b-it # gemini-2.5-flash
         pricing_profile: gemini_standard
         temperature: 0.0
         max_output_tokens: 400

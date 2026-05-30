@@ -20,6 +20,7 @@ VITE_APP_ENV=local
 VITE_APP_VERSION=0.1.0
 VITE_API_BASE_URL=http://127.0.0.1:8000
 VITE_KIDS_BOOK_API_BASE_URL=http://127.0.0.1:8001
+VITE_DEV_KIDS_BOOK_PROXY_TARGET=http://127.0.0.1:8001
 VITE_ENABLE_ADMIN=true
 VITE_ENABLE_ANALYTICS=false
 VITE_ENABLE_WEB_VITALS=true
@@ -27,6 +28,9 @@ VITE_ENABLE_WEB_VITALS=true
 
 For AWS Amplify Hosting or S3 + CloudFront, set the API variables to the public
 backend URLs.
+
+When `VITE_KIDS_BOOK_API_BASE_URL` is empty during Vite development, the app
+uses `/kids-book-api` and proxies it to `VITE_DEV_KIDS_BOOK_PROXY_TARGET`.
 
 ## Verification
 

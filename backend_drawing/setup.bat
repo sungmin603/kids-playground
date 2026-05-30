@@ -1,10 +1,10 @@
 @echo off
 REM ==========================================
-REM  Python 3.10 venv 자동 생성 및 세팅 스크립트
+REM  Python 3.14 venv setup script
 REM ==========================================
 
 echo [INFO] Creating venv...
-py -3.12 -m venv venv
+py -3.14 -m venv venv
 
 echo [INFO] Activating venv...
 call venv\Scripts\activate

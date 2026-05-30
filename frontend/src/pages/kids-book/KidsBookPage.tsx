@@ -59,6 +59,8 @@ type RevisionMessage = {
   text: string;
 };
 
+const KIDS_BOOK_GENERATION_TIMEOUT_MS = 300_000;
+
 const names = ['지우', '서윤', '하린', '민호', '도윤', '유나', '시우', '라온', '아린', '준서'];
 const ageChoices = [2, 3, 4, 5, 6, 7, 8, 9, 10];
 const pageChoices = [5, 6, 8, 10, 12];
@@ -1121,29 +1123,47 @@ async function generateWithKidsBookBackend(input: {
   conflict: string;
   moral: string;
 }): Promise<StoryDraft> {
-  const response = await fetch(`${env.kidsBookApiBaseUrl}/story/generate`, {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      child_name: input.childName,
-      child_age: input.childAge,
-      page_count: input.pageCount,
-      world: input.world,
-      character: `${input.childName}와 ${input.friend}`,
-      conflict: input.conflict,
-      narrative_flow: `${input.childName}가 ${input.friend}와 함께 단서를 찾고 서로 도우며 문제를 해결한다`,
-      moral: input.moral,
-    }),
-  });
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), KIDS_BOOK_GENERATION_TIMEOUT_MS);
+
+  let response: Response;
+  try {
+    response = await fetch(`${env.kidsBookApiBaseUrl}/story/generate`, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        child_name: input.childName,
+        child_age: input.childAge,
+        page_count: input.pageCount,
+        world: input.world,
+        character: `${input.childName}와 ${input.friend}`,
+        conflict: input.conflict,
+        narrative_flow: `${input.childName}가 ${input.friend}와 함께 단서를 찾고 서로 도우며 문제를 해결한다`,
+        moral: input.moral,
+      }),
+    });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      throw new Error('Kids book backend timed out while generating the story.');
+    }
+    throw error;
+  } finally {
+    window.clearTimeout(timeout);
+  }
 
   if (!response.ok) {
     throw new Error(`Kids book backend returned ${response.status}`);
   }
 
   const payload = (await response.json()) as StoryResponse;
+  if (!Array.isArray(payload.pages) || payload.pages.length === 0) {
+    throw new Error('Kids book backend returned an empty story.');
+  }
+
   return {
     source: 'backend',
     title: `${payload.child_name}의 이야기`,
