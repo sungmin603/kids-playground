@@ -1,0 +1,16 @@
+# Web API
+fastapi
+uvicorn[standard]
+python-multipart
+jinja2
+aiofiles
+
+# 3D projection and image processing
+trimesh[easy]
+numpy
+Pillow
+
+# Optional production integrations
+psycopg[binary]
+boto3
+PyJWT[crypto]

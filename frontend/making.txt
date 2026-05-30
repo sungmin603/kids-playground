@@ -1,0 +1,51 @@
+vite + yarn + react + tailwind = front project
+
+1. node.js, yarn 설치 확인
+node -v
+npm -v
+yarn -v
+
+2. yarn 설치
+npm install -g yarn
+
+3. vite로 react 기본 프로젝트 구조 생성
+yarn create vite image2modeling_front --template react
+
+4. yarn 의존성 설치
+yarn install
+-> node_modules, yarn.lock 파일 생성됨
+
+5. tailwind 관련 패키지 설치
+yarn add -D tailwindcss postcss autoprefixer
+
+6. tailwind 설정 파일 생성
+npx tailwindcss init -p
+-> tailwind.config.js와 postcss.config.js 파일을 생성 (x)
+tailwind v4 부터는 추가 설정 파일(tailwind.config.js, postcss.config.js)도 필요 없습니다.
+src/index.css 의 첫줄에 아래 추가
+@import "tailwindcss";
+src/main.jsx 에 아래 포함
+import './index.css';
+
+
+7. front 개발 서버 구동
+yarn dev
+
+8. 기본 템플릿 구조 만들기
+src/
+ ├─ assets/
+ ├─ components/
+ │    ├─ Button.jsx
+ │    └─ Header.jsx
+ ├─ layouts/
+ │    └─ MainLayout.jsx
+ ├─ pages/
+ │    └─ Home.jsx
+ ├─ hooks/
+ │    └─ useToggle.js
+ ├─ utils/
+ │    └─ classNames.js
+ ├─ index.css
+ ├─ App.jsx
+ └─ main.jsx
+

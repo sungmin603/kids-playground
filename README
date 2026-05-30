@@ -1,0 +1,126 @@
+# Deeping v0.1.0
+
+Deeping is a web-service proof of concept for child-friendly creative tools:
+3D model painting, gallery review, story making, story theater, printable
+activities, and sticker scene creation.
+
+## Current Scope
+
+- Frontend: React/Vite SPA.
+- Backend: FastAPI API for 3D model projection, painting, gallery, and admin processing.
+- Kids story integration: optional `backend_book` API through `VITE_KIDS_BOOK_API_BASE_URL`.
+- Admin flow: projection processing with `trimesh` by default and optional `blender`.
+- Release version: `0.1.0`.
+
+## Local Drawing Backend
+
+```powershell
+cd backend_drawing
+.\venv\Scripts\activate
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+Health check:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/health
+```
+
+## Local Story Backend
+
+```powershell
+cd backend_book
+.\venv\Scripts\activate
+uvicorn main:app --host 0.0.0.0 --port 8001 --reload
+```
+
+## Local Frontend
+
+```powershell
+cd frontend
+yarn dev --host 127.0.0.1 --port 5173
+```
+
+## AWS POC Environment
+
+Frontend `.env` values for Amplify Hosting or S3 + CloudFront:
+
+```text
+VITE_APP_ENV=production
+VITE_APP_VERSION=0.1.0
+VITE_API_BASE_URL=https://<backend-domain>
+VITE_KIDS_BOOK_API_BASE_URL=https://<kids-book-backend-domain>
+VITE_ENABLE_ADMIN=true
+VITE_ENABLE_ANALYTICS=false
+VITE_ENABLE_WEB_VITALS=true
+```
+
+Drawing backend environment values for ECS Fargate:
+
+```text
+APP_ENV=production
+APP_VERSION=0.1.0
+AUTH_REQUIRED=false
+PROJECTION_RENDERER=trimesh
+AWS_REGION=ap-northeast-2
+```
+
+Use `PROJECTION_RENDERER=blender` only when the container image includes Blender
+and `BLENDER_EXECUTABLE` points to a valid executable.
+
+## Release Verification
+
+Drawing backend:
+
+```powershell
+cd backend_drawing
+.\venv\Scripts\python.exe -m py_compile main.py core\config.py algorithm\glb_projection.py algorithm\blender_projection.py algorithm\blender_projection_runner.py services\projection_service.py services\model_service.py services\registry_service.py routers\api_router.py routers\models.py routers\artworks.py routers\admin.py schemas\models.py workers\projection_worker.py
+.\venv\Scripts\python.exe -m unittest discover -s tests
+```
+
+Frontend:
+
+```powershell
+cd frontend
+yarn typecheck
+yarn lint
+yarn test
+yarn build
+```
+
+## Deployment Notes
+
+- Frontend build output is `frontend/dist`.
+- Backend health endpoint is `/health`.
+- Backend OpenAPI docs are available at `/docs` unless disabled by deployment policy.
+- v0.1.0 still stores model/generated assets on local backend storage. This is acceptable for a single-task AWS POC, but S3 object storage is the next production milestone.
+- Auth can be disabled for a closed POC with `AUTH_REQUIRED=false`; enable Cognito before opening the service publicly.
+- RDS, SQS, and Cognito configuration hooks exist, but the first POC can run with local registry/static storage while those services are validated.
+
+## Docs
+
+- Release notes: `RELEASE_NOTES.md`
+- AWS manual: `infra/.ai/AWS_DEPLOY_MANUAL.md`
+- v0.1 checklist: `infra/.ai/RELEASE_CHECKLIST_V0_1.md`
+- Drawing backend plan: `backend_drawing/.ai/TASK.md`
+- Story backend plan: `backend_book/.ai/TASK.md`
+- Frontend plan: `frontend/.ai/TASK.md`
+
+## Blender MCP Setup
+
+For local Blender projection experiments, run Blender and connect the Blender MCP
+addon from the viewport side panel.
+
+```powershell
+uvx blender-mcp
+```
+
+Codex config example:
+
+```toml
+[mcp_servers.blender]
+command = "uvx"
+args = ["blender-mcp"]
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+```

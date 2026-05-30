@@ -1,0 +1,75 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Node dependencies and frontend build output
+node_modules/
+build/
+dist/
+.next/
+out/
+.eslintcache
+*.tsbuildinfo
+coverage/
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+
+# Logs and runtime files
+logs/
+*.log
+*.pid
+*.sqlite3
+*.db
+
+# Build and packaging artifacts
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Test and tooling artifacts
+.tox/
+.nox/
+.hypothesis/
+.cache/
+tmp/
+
+# Local generated data and uploads
+data/
+uploads/
+media/
+
+# ML and generated model assets
+checkpoints/
+wandb/
+algorithm/target_models/
+**/algorithm/target_models/
+
+# IDE/editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local AI/editor metadata
+.ai/tmp/

@@ -1,0 +1,268 @@
+pricing_profiles:
+  anthropic_sonnet:
+    input_cost_per_1m: 3.0
+    output_cost_per_1m: 15.0
+  anthropic_haiku:
+    input_cost_per_1m: 0.8
+    output_cost_per_1m: 4.0
+  openai_standard:
+    input_cost_per_1m: 5.0
+    output_cost_per_1m: 15.0
+  gemini_standard:
+    input_cost_per_1m: 1.25
+    output_cost_per_1m: 5.0
+
+presets:
+  anthropic_all:
+    description: "전 에이전트를 Anthropic 모델로 구성"
+    agents:
+      planner:
+        provider: anthropic
+        model: claude-sonnet-4-5-20251001
+        pricing_profile: anthropic_sonnet
+        temperature: 0.4
+        max_output_tokens: 900
+        continuation_attempts: 1
+      structurer:
+        provider: anthropic
+        model: claude-haiku-4-5-20251001
+        pricing_profile: anthropic_haiku
+        temperature: 0.1
+        max_output_tokens: 800
+        continuation_attempts: 1
+      writer:
+        provider: anthropic
+        model: claude-sonnet-4-5-20251001
+        pricing_profile: anthropic_sonnet
+        temperature: 0.7
+        max_output_tokens: 900
+        page_chunk_size: 3
+        continuation_attempts: 1
+      adapter:
+        provider: anthropic
+        model: claude-haiku-4-5-20251001
+        pricing_profile: anthropic_haiku
+        temperature: 0.2
+        max_output_tokens: 700
+        page_chunk_size: 4
+        continuation_attempts: 1
+      reviewer:
+        provider: anthropic
+        model: claude-haiku-4-5-20251001
+        pricing_profile: anthropic_haiku
+        temperature: 0.0
+        max_output_tokens: 400
+        page_chunk_size: 4
+        continuation_attempts: 1
+
+  openai_all:
+    description: "전 에이전트를 OpenAI 모델로 구성"
+    agents:
+      planner:
+        provider: openai
+        model: gpt-5
+        pricing_profile: openai_standard
+        temperature: 0.4
+        max_output_tokens: 900
+        continuation_attempts: 1
+      structurer:
+        provider: openai
+        model: gpt-5-mini
+        pricing_profile: openai_standard
+        temperature: 0.1
+        max_output_tokens: 800
+        continuation_attempts: 1
+      writer:
+        provider: openai
+        model: gpt-5
+        pricing_profile: openai_standard
+        temperature: 0.7
+        max_output_tokens: 900
+        page_chunk_size: 3
+        continuation_attempts: 1
+      adapter:
+        provider: openai
+        model: gpt-5-mini
+        pricing_profile: openai_standard
+        temperature: 0.2
+        max_output_tokens: 700
+        page_chunk_size: 4
+        continuation_attempts: 1
+      reviewer:
+        provider: openai
+        model: gpt-5-mini
+        pricing_profile: openai_standard
+        temperature: 0.0
+        max_output_tokens: 400
+        page_chunk_size: 4
+        continuation_attempts: 1
+
+  # gemini_all:
+  #   description: "전 에이전트를 Gemini 2.5 계열로 구성"
+  #   agents:
+  #     planner:
+  #       provider: gemini
+  #       model: gemini-2.5-pro
+  #       pricing_profile: gemini_standard
+  #       temperature: 0.4
+  #       max_output_tokens: 900
+  #       continuation_attempts: 1
+  #     structurer:
+  #       provider: gemini
+  #       model: gemini-2.5-flash
+  #       pricing_profile: gemini_standard
+  #       temperature: 0.1
+  #       max_output_tokens: 800
+  #       continuation_attempts: 1
+  #     writer:
+  #       provider: gemini
+  #       model: gemini-2.5-pro
+  #       pricing_profile: gemini_standard
+  #       temperature: 0.7
+  #       max_output_tokens: 900
+  #       page_chunk_size: 3
+  #       continuation_attempts: 1
+  #     adapter:
+  #       provider: gemini
+  #       model: gemini-2.5-flash
+  #       pricing_profile: gemini_standard
+  #       temperature: 0.2
+  #       max_output_tokens: 700
+  #       page_chunk_size: 4
+  #       continuation_attempts: 1
+  #     reviewer:
+  #       provider: gemini
+  #       model: gemini-2.5-flash
+  #       pricing_profile: gemini_standard
+  #       temperature: 0.0
+  #       max_output_tokens: 400
+  #       page_chunk_size: 4
+  #       continuation_attempts: 1
+
+  gemini_test:
+    description: "개발 테스트용: 전 에이전트를 Gemini Flash 계열로 구성"
+    agents:
+      planner:
+        provider: gemini
+        model: gemma-3-1b-it # gemini-2.5-flash
+        pricing_profile: gemini_standard
+        temperature: 0.4
+        max_output_tokens: 900
+        continuation_attempts: 1
+      structurer:
+        provider: gemini
+        model: gemma-3-1b-it # gemini-2.5-flash
+        pricing_profile: gemini_standard
+        temperature: 0.1
+        max_output_tokens: 800
+        continuation_attempts: 1
+      writer:
+        provider: gemini
+        model: gemma-3-1b-it # gemini-2.5-flash
+        pricing_profile: gemini_standard
+        temperature: 0.7
+        max_output_tokens: 900
+        page_chunk_size: 3
+        continuation_attempts: 1
+      adapter:
+        provider: gemini
+        model: gemma-3-1b-it # gemini-2.5-flash
+        pricing_profile: gemini_standard
+        temperature: 0.2
+        max_output_tokens: 700
+        page_chunk_size: 4
+        continuation_attempts: 1
+      reviewer:
+        provider: gemini
+        model: gemma-3-1b-it # gemini-2.5-flash
+        pricing_profile: gemini_standard
+        temperature: 0.0
+        max_output_tokens: 400
+        page_chunk_size: 4
+        continuation_attempts: 1
+
+  # legacy_gemini_1_5_flash_all:
+  #   description: "레거시 비교용: 전 에이전트를 Gemini 1.5 Flash로 구성"
+  #   note: "공식 문서 기준 2025-09-29 shut down. 현재 generateContent에서 동작하지 않을 수 있음."
+  #   agents:
+  #     planner:
+  #       provider: gemini
+  #       model: gemini-1.5-flash
+  #       pricing_profile: gemini_standard
+  #       temperature: 0.4
+  #       max_output_tokens: 900
+  #       continuation_attempts: 1
+  #     structurer:
+  #       provider: gemini
+  #       model: gemini-1.5-flash
+  #       pricing_profile: gemini_standard
+  #       temperature: 0.1
+  #       max_output_tokens: 800
+  #       continuation_attempts: 1
+  #     writer:
+  #       provider: gemini
+  #       model: gemini-1.5-flash
+  #       pricing_profile: gemini_standard
+  #       temperature: 0.7
+  #       max_output_tokens: 900
+  #       page_chunk_size: 3
+  #       continuation_attempts: 1
+  #     adapter:
+  #       provider: gemini
+  #       model: gemini-1.5-flash
+  #       pricing_profile: gemini_standard
+  #       temperature: 0.2
+  #       max_output_tokens: 700
+  #       page_chunk_size: 4
+  #       continuation_attempts: 1
+  #     reviewer:
+  #       provider: gemini
+  #       model: gemini-1.5-flash
+  #       pricing_profile: gemini_standard
+  #       temperature: 0.0
+  #       max_output_tokens: 400
+  #       page_chunk_size: 4
+  #       continuation_attempts: 1
+
+  hybrid_default:
+    description: "Planner/Writer는 Anthropic, Structurer/Adapter/Reviewer는 OpenAI 또는
+      Gemini로 조합 가능"
+    agents:
+      planner:
+        provider: anthropic
+        model: claude-sonnet-4-5-20251001
+        pricing_profile: anthropic_sonnet
+        temperature: 0.4
+        max_output_tokens: 900
+        continuation_attempts: 1
+      structurer:
+        provider: openai
+        model: gpt-5-mini
+        pricing_profile: openai_standard
+        temperature: 0.1
+        max_output_tokens: 800
+        continuation_attempts: 1
+      writer:
+        provider: anthropic
+        model: claude-sonnet-4-5-20251001
+        pricing_profile: anthropic_sonnet
+        temperature: 0.7
+        max_output_tokens: 900
+        page_chunk_size: 3
+        continuation_attempts: 1
+      adapter:
+        provider: gemini
+        model: gemini-2.5-flash
+        pricing_profile: gemini_standard
+        temperature: 0.2
+        max_output_tokens: 700
+        page_chunk_size: 4
+        continuation_attempts: 1
+      reviewer:
+        provider: openai
+        model: gpt-5-mini
+        pricing_profile: openai_standard
+        temperature: 0.0
+        max_output_tokens: 400
+        page_chunk_size: 4
+        continuation_attempts: 1
